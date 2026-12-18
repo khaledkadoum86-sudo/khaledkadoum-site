@@ -46,9 +46,9 @@ h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
 /* الواجهة الافتتاحية: إطار صفحة المصحف */
 .hero{padding:26px 0 10px}
 .hero .frame{position:relative;text-align:center;padding:46px 22px 44px}
-.hero .frame::before,.hero .frame::after,.hero .c::before,.hero .c::after{content:"";position:absolute;width:30px;height:30px;background:var(--star) center/contain no-repeat}
+.hero .frame::before,.hero .frame::after,.hero .k3,.hero .k4{content:"";position:absolute;width:30px;height:30px;background:var(--star) center/contain no-repeat}
 .hero .frame::before{top:-15px;right:-15px} .hero .frame::after{top:-15px;left:-15px}
-.hero .c::before{bottom:-15px;right:-15px} .hero .c::after{bottom:-15px;left:-15px}
+.hero .k3{bottom:-15px;right:-15px} .hero .k4{bottom:-15px;left:-15px}
 .basmala{font-family:var(--display);font-size:clamp(1.5rem,5vw,2rem);margin:0;line-height:1.6}
 .salat{color:var(--gold);margin:2px 0 24px;font-size:1.15rem}
 .seal{height:auto;display:block}
@@ -115,13 +115,27 @@ dialog input[type=text],dialog input[type=email],dialog textarea{display:block;w
 .sealw .seal{position:relative;z-index:1;width:100%;margin:0}
 .sealw::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dotted var(--gold);opacity:.7;animation:spin 50s linear infinite}
 .sealw::after{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,203,120,.55),rgba(233,203,120,0) 72%);animation:glow 4s ease-in-out infinite}
-.hero .frame::before,.hero .frame::after,.hero .c::before,.hero .c::after{animation:turn 6s ease-in-out infinite}
+.hero .frame::before,.hero .frame::after,.hero .k3,.hero .k4{animation:turn 6s ease-in-out infinite}
 .rule i,h2::before{animation:turn 7s ease-in-out infinite}
 .lawha{position:relative;overflow:hidden;margin:46px 0 0;padding:54px 20px 50px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#2b3b60 0%,#1c2740 55%,#131b2e 100%);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px #1c2740,inset 0 0 0 6px var(--gold)}
 .lawha .ros{position:relative;display:block;width:64px;height:64px;margin:0 auto 14px;background:var(--star-light) center/contain no-repeat;animation:spin 24s linear infinite;filter:drop-shadow(0 0 10px rgba(240,215,138,.7))}
 .lawha p{position:relative;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(2rem,8.4vw,3.7rem);line-height:1.75;filter:drop-shadow(0 0 14px rgba(240,215,138,.35))}
 .lawha p span{background:linear-gradient(100deg,#d9b65a 0%,#d9b65a 36%,#fff6d0 50%,#d9b65a 64%,#d9b65a 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sweep 3.6s linear infinite}
 .tw{position:absolute;background:var(--star-light) center/contain no-repeat;opacity:.15;animation:twinkle 3s ease-in-out infinite;pointer-events:none}
+
+/* زينة الواجهة الافتتاحية: شريطا نجوم، ونجوم متلألئة خلف النص، وترحيب */
+.hero .frame{overflow:visible}
+.hero .c{position:relative;z-index:1}
+.hero .k3,.hero .k4,.hero .frame::before,.hero .frame::after{z-index:2}
+.hero .frame{background:radial-gradient(ellipse at 50% 30%,#fffdf5 0%,var(--card) 60%)}
+.band{height:26px;margin:0 auto 26px;max-width:520px;background:var(--star-solid) 0 50%/26px 18px repeat-x;border-block:1px solid var(--gold);opacity:.75;animation:slide 40s linear infinite}
+.band.b2{margin:30px auto 0}
+@keyframes slide{to{background-position:260px 50%}}
+.hero .tw{background-image:var(--star-solid);animation-name:twinkle2}
+@keyframes twinkle2{0%,100%{opacity:.05;transform:scale(.6) rotate(0)}50%{opacity:.38;transform:scale(1.1) rotate(45deg)}}
+.welcome{margin:0 auto 22px;max-width:36ch}
+.welcome b{display:block;font-family:var(--display);font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.5;color:var(--red)}
+.welcome span{display:block;color:var(--muted);font-size:1.05rem;text-wrap:balance}
 
 .contact{text-align:center;padding:28px 20px}
 .contact p{margin:0 0 10px}
@@ -145,7 +159,8 @@ footer small{color:var(--muted)}
 </div>
 
 <header class="hero wrap" id="top">
-  <div class="frame"><div class="c">
+  <div class="frame"><i class="k3"></i><i class="k4"></i><div class="c">
+    <div class="band" aria-hidden="true"></div>
     <p class="basmala">بسم الله الرحمن الرحيم</p>
     <p class="salat"><span class="shine">اللهم صل على سيدنا محمد وءاله الأكرمين</span></p>
     <div class="sealw"><img class="seal" src="logo.png" alt="شعار: اللهم صل على سيدنا محمد وءاله الأكرمين" width="400" height="400"></div>
@@ -154,10 +169,12 @@ footer small{color:var(--muted)}
     <div class="rule" aria-hidden="true"><i></i></div>
     <p class="role">أستاذ التعليم القرءاني، معتنٍ برسم المصحف وضبطه</p>
     <div class="rule" aria-hidden="true"><i></i></div>
+    <p class="welcome"><b>أهلا وسهلا ومرحبا بكم</b><span>هذا الموقع الرسمي لخالد قدوم، وفيه تطبيقاته وبحوثه في رسم المصحف وضبطه.</span></p>
     <div class="go">
       <a class="btn" href="#tatbiqat">مصحف الرسم والضبط</a>
       <a class="btn line" href="#buhuth">البحوث والمؤلفات</a>
     </div>
+    <div class="band b2" aria-hidden="true"></div>
   </div></div>
 </header>
 
@@ -299,7 +316,7 @@ footer small{color:var(--muted)}
 <script>
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  document.querySelectorAll('.lawha').forEach(function(l){
+  document.querySelectorAll('.lawha,.hero .frame').forEach(function(l){
     for(var i=0;i<26;i++){
       var t=document.createElement('span'),z=6+Math.random()*13;t.className='tw';t.setAttribute('aria-hidden','true');
       t.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(3+Math.random()*94)+'%;top:'+(4+Math.random()*90)+'%;animation-duration:'+(2+Math.random()*3.5)+'s;animation-delay:-'+(Math.random()*5)+'s';
