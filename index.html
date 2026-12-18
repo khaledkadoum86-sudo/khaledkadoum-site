@@ -10,62 +10,140 @@
 <meta property="og:description" content="أستاذ التعليم القرءاني، معتنٍ برسم المصحف وضبطه. تطبيق «مصحف الرسم والضبط» وبحوثه.">
 <meta property="og:url" content="https://khaledkadoum.com/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f0e1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* عالم واحد: ورق عاجي، حبر كحلي، ذهب الختم، أحمر غلاف المصحف. عمود واحد للقراءة. */
+  /* صفحة مصحف مغربي: ورق عاجي، حبر كحلي، ذهب الإطار، أحمر الغلاف. النجمة الثمانية علامة الأرباع، وهي الزخرفة الوحيدة. */
   --paper:#f6f0e1; --card:#fbf7ec; --ink:#1c2740; --muted:#5d6272; --gold:#a8812f; --gold-soft:#d9c591; --red:#8e1f24;
   --display:'Aref Ruqaa','Amiri','Traditional Arabic',serif; --body:'Amiri','Traditional Arabic','Times New Roman',serif;
+  --star:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20.0,3.0 25.0,8.0 32.0,8.0 32.0,15.0 37.0,20.0 32.0,25.0 32.0,32.0 25.0,32.0 20.0,37.0 15.0,32.0 8.0,32.0 8.0,25.0 3.0,20.0 8.0,15.0 8.0,8.0 15.0,8.0' fill='%23fbf7ec' stroke='%23a8812f' stroke-width='1.3' stroke-linejoin='round'/></svg>"); --star-solid:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20.0,3.0 25.0,8.0 32.0,8.0 32.0,15.0 37.0,20.0 32.0,25.0 32.0,32.0 25.0,32.0 20.0,37.0 15.0,32.0 8.0,32.0 8.0,25.0 3.0,20.0 8.0,15.0 8.0,8.0 15.0,8.0' fill='%23a8812f' stroke='%23a8812f' stroke-width='0' stroke-linejoin='round'/></svg>");
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{background:var(--paper)}
+html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.9}
 a{color:var(--red)} a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
-section{padding:44px 0;border-top:1px solid var(--gold-soft)}
-h2{font-size:1.9rem;color:var(--gold);margin-bottom:18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.frame{background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--gold-soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* القائمة العلوية الثابتة */
+.bar{position:sticky;top:0;z-index:20;background:rgba(246,240,225,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold-soft);box-shadow:0 1px 0 var(--paper),0 2px 0 var(--gold-soft)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
+.brand{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand::before{content:"";width:20px;height:20px;background:var(--star-solid) center/contain no-repeat}
+.bar nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none;font-family:var(--display);font-size:1.1rem}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{text-decoration:none;color:var(--ink);white-space:nowrap;padding:6px 12px;border-bottom:2px solid transparent}
+.bar nav a:hover,.bar nav a.on{color:var(--red);border-bottom-color:var(--red)}
+@media (max-width:560px){.brand span{display:none}.bar .wrap{gap:6px;padding:0 10px}.bar nav{margin-inline-start:0;font-size:1.02rem}.bar nav a{padding:6px 9px}}
+
+/* الواجهة الافتتاحية: إطار صفحة المصحف */
+.hero{padding:26px 0 10px}
+.hero .frame{position:relative;text-align:center;padding:46px 22px 44px}
+.hero .frame::before,.hero .frame::after,.hero .c::before,.hero .c::after{content:"";position:absolute;width:30px;height:30px;background:var(--star) center/contain no-repeat}
+.hero .frame::before{top:-15px;right:-15px} .hero .frame::after{top:-15px;left:-15px}
+.hero .c::before{bottom:-15px;right:-15px} .hero .c::after{bottom:-15px;left:-15px}
+.basmala{font-family:var(--display);font-size:clamp(1.5rem,5vw,2rem);margin:0;line-height:1.6}
+.salat{color:var(--gold);margin:2px 0 24px;font-size:1.15rem}
+.seal{width:clamp(170px,44vw,230px);height:auto;display:block;margin:0 auto 18px}
+h1{font-size:clamp(3rem,12vw,4.8rem);line-height:1.25}
+.nasab{color:var(--muted);margin:2px 0 10px;font-size:1.1rem}
+.role{font-size:1.2rem;margin:0 auto;max-width:34ch;text-wrap:balance}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:20px auto 22px;max-width:280px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--gold)}
+.rule i{width:22px;height:22px;background:var(--star-solid) center/contain no-repeat}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{font-family:var(--display);font-size:1.2rem;text-decoration:none;padding:9px 26px;min-width:220px;text-align:center;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:3px}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.line{background:none;color:var(--ink)} .btn.line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* الأقسام */
+section{padding:46px 0 8px}
+h2{font-size:2.1rem;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+h2::before{content:"";flex:none;width:26px;height:26px;background:var(--star-solid) center/contain no-repeat}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--gold),transparent)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--gold-soft);border-top:3px solid var(--gold);padding:12px 16px}
+.facts b{display:block;font-family:var(--display);color:var(--gold);font-size:1.05rem}
+
+.app{padding:28px 26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.icon{width:96px;height:96px;border-radius:21px;background:var(--red);color:#f3e3b5;display:grid;place-items:center;font-family:var(--display);font-size:1.75rem;border:3px double #f3e3b5;box-shadow:0 0 0 1px var(--red)}
+.app h3{font-size:1.8rem} .app .sub{color:var(--muted);margin:0 0 8px}
+.app ul{margin:8px 0 0;padding-inline-start:20px} .app li::marker{color:var(--gold)}
+.stores{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.stores a{flex:1 1 170px;text-align:center;text-decoration:none;background:var(--ink);color:var(--paper);border-radius:3px;padding:9px 14px;font-family:var(--display);font-size:1.15rem}
+.stores a:hover{background:var(--red)} .stores .soon{flex:1 1 170px;text-align:center;border:1px dashed var(--gold);color:var(--muted);border-radius:3px;padding:9px 14px;font-family:var(--display);font-size:1.15rem} .stores small{display:block;font-family:var(--body);font-size:.8rem;opacity:.8}
+@media (max-width:460px){.app{grid-template-columns:1fr;justify-items:start}}
+
+/* بطاقات البحوث: الرقم داخل علامة كعلامة الآية */
+.works{list-style:none;margin:0;padding:0;counter-reset:w;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.works li{counter-increment:w;position:relative;background:var(--card);border:1px solid var(--gold-soft);border-inline-start:3px solid var(--gold);padding:18px 18px 16px;padding-inline-start:66px;display:flex}
+.works li::before{content:counter(w);position:absolute;inset-inline-start:12px;top:16px;width:42px;height:42px;display:grid;place-items:center;background:var(--star) center/contain no-repeat;font-family:var(--body);font-weight:700;color:var(--gold);font-size:1.05rem;line-height:1}
+.works li>div{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.works b{font-size:1.18rem;line-height:1.6} .works span{display:block;color:var(--muted);font-size:.97rem;margin:4px 0 12px}
+.ask{margin-top:auto;font:inherit;font-family:var(--display);font-size:1.05rem;background:none;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:3px 18px;cursor:pointer}
+.ask:hover{background:var(--red);color:var(--paper)}
+.note{background:var(--card);border-inline-start:3px solid var(--gold);padding:10px 16px;margin:20px 0 0;font-size:.98rem}
+
+dialog{width:min(92vw,460px);border:1px solid var(--gold);border-radius:4px;background:var(--card);color:var(--ink);padding:22px;font-family:var(--body);font-size:1.05rem;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--gold-soft),0 20px 50px rgba(28,39,64,.35)}
+dialog::backdrop{background:rgba(28,39,64,.55)}
+dialog h3{font-size:1.6rem;color:var(--gold)} .req-t{font-weight:700;margin:4px 0 12px}
+dialog label{display:block;margin:0 0 12px;font-size:.98rem}
+dialog input[type=text],dialog input[type=email],dialog textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:1.05rem;color:var(--ink);background:#fff;border:1px solid var(--gold-soft);border-radius:3px;padding:8px 10px}
+.hp{position:absolute;inset-inline-start:-9999px;opacity:0}
+.req-p{color:var(--muted);font-size:.88rem;margin:0 0 12px} .req-e{color:var(--red);margin:0 0 12px}
+.req-b{display:flex;gap:10px;flex-wrap:wrap}
+.req-b button,.dl{font:inherit;font-family:var(--display);font-size:1.1rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:3px;padding:7px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.req-b button.ghost{background:none;color:var(--ink)} .req-b button[disabled]{opacity:.6;cursor:wait}
+.dl{background:var(--red);border-color:var(--red);margin:0 0 14px}
+
+.contact{text-align:center;padding:28px 20px}
+.contact p{margin:0 0 10px}
+.mail{display:inline-block;direction:ltr;font-family:var(--body);font-size:1.15rem;font-weight:700;letter-spacing:.01em;color:var(--red);padding:4px 6px;user-select:all;overflow-wrap:anywhere}
+
+footer{text-align:center;padding:44px 20px 56px;margin-top:46px;border-top:1px solid var(--gold-soft);box-shadow:inset 0 2px 0 var(--paper),inset 0 3px 0 var(--gold-soft)}
+footer .khatm{font-family:var(--display);font-size:1.5rem;color:var(--gold);margin:0 0 8px}
+footer small{color:var(--muted)}
+.sig{display:block;width:150px;max-width:45%;height:auto;margin:6px auto 14px}
 </style>
 </head>
 <body>
 
-<style>
-.draft{background:var(--ink);color:var(--paper);text-align:center;font-size:.9rem;padding:6px 16px}
-nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;padding:14px 20px;border-bottom:1px solid var(--gold-soft);font-family:var(--display);font-size:1.15rem}
-nav a{text-decoration:none;color:var(--ink)} nav a:hover{color:var(--red)}
-</style>
-<nav aria-label="أقسام الموقع">
-  <a href="#nubdha">نبذة</a><a href="#tatbiqat">التطبيقات</a><a href="#buhuth">البحوث والمؤلفات</a><a href="#tawasul">التواصل</a>
-</nav>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="خالد قدوم، أعلى الصفحة"><span>خالد قدوم</span></a>
+    <nav aria-label="أقسام الموقع">
+      <a href="#nubdha">نبذة</a><a href="#tatbiqat">التطبيقات</a><a href="#buhuth">البحوث والمؤلفات</a><a href="#tawasul">التواصل</a>
+    </nav>
+  </div>
+</div>
 
-<style>
-header.top{text-align:center;padding:38px 0 46px}
-.basmala{font-family:var(--display);font-size:1.5rem;margin:0}
-.salat{color:var(--gold);margin:2px 0 26px;font-size:1.1rem}
-.seal{width:170px;height:170px;display:block;margin:0 auto 22px}
-h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1.3}
-.nasab{color:var(--muted);margin:4px 0 14px}
-.role{font-size:1.15rem;margin:0}
-</style>
-<header class="top wrap">
-  <p class="basmala">بسم الله الرحمن الرحيم</p>
-  <p class="salat">اللهم صل على سيدنا محمد وءاله الأكرمين</p>
-  <img class="seal" src="logo.png" alt="شعار: اللهم صل على سيدنا محمد وءاله الأكرمين" width="400" height="400">
-  <h1>خالد قدوم</h1>
-  <p class="nasab">التيهرتي السنوسي الجزائري</p>
-  <p class="role">أستاذ التعليم القرءاني، معتنٍ برسم المصحف وضبطه</p>
+<header class="hero wrap" id="top">
+  <div class="frame"><div class="c">
+    <p class="basmala">بسم الله الرحمن الرحيم</p>
+    <p class="salat">اللهم صل على سيدنا محمد وءاله الأكرمين</p>
+    <img class="seal" src="logo.png" alt="شعار: اللهم صل على سيدنا محمد وءاله الأكرمين" width="400" height="400">
+    <h1>خالد قدوم</h1>
+    <p class="nasab">التيهرتي السنوسي الجزائري</p>
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <p class="role">أستاذ التعليم القرءاني، معتنٍ برسم المصحف وضبطه</p>
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <div class="go">
+      <a class="btn" href="#tatbiqat">مصحف الرسم والضبط</a>
+      <a class="btn line" href="#buhuth">البحوث والمؤلفات</a>
+    </div>
+  </div></div>
 </header>
 
 <div class="wrap">
 
-<style>
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none}
-.facts li{background:var(--card);border:1px solid var(--gold-soft);border-radius:6px;padding:12px 16px}
-.facts b{display:block;font-family:var(--display);color:var(--gold);font-size:1rem}
-</style>
 <section id="nubdha">
   <h2>نبذة</h2>
   <p>أستاذ التعليم القرءاني بالمدرسة القرءانية النموذجية، مسجد القطب الأمير عبد القادر بقسنطينة، منذ سنة 2023. يشتغل بعلوم القرءان الكريم على طريقة المغاربة: الرسم والضبط، والتجزئة، والطرق العشر النافعية، ويخدمها ببحوث محررة من المتون وشروحها، وبتطبيقات تقرّبها إلى الطلبة.</p>
@@ -76,19 +154,9 @@ h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1.3}
   </ul>
 </section>
 
-<style>
-.app{background:var(--card);border:1px solid var(--gold-soft);border-radius:8px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
-.icon{width:92px;height:92px;border-radius:20px;background:var(--red);color:#f3e3b5;display:grid;place-items:center;font-family:var(--display);font-size:1.7rem;border:3px double #1a1a1a}
-.app h3{font-size:1.6rem} .app .sub{color:var(--muted);margin:0 0 8px}
-.app ul{margin:8px 0 0;padding-inline-start:20px}
-.stores{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.stores a{flex:1 1 170px;text-align:center;text-decoration:none;background:var(--ink);color:var(--paper);border-radius:6px;padding:9px 14px;font-family:var(--display);font-size:1.1rem}
-.stores a:hover{background:var(--red)} .stores .soon{flex:1 1 170px;text-align:center;border:1px dashed var(--gold);color:var(--muted);border-radius:6px;padding:9px 14px;font-family:var(--display);font-size:1.1rem} .stores small{display:block;font-family:var(--body);font-size:.8rem;opacity:.8}
-@media (max-width:460px){.app{grid-template-columns:1fr}}
-</style>
 <section id="tatbiqat">
   <h2>التطبيقات</h2>
-  <article class="app">
+  <article class="app frame">
     <div class="icon" aria-hidden="true">قرءان</div>
     <div>
       <h3>مصحف الرسم والضبط</h3>
@@ -108,27 +176,6 @@ h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1.3}
   </article>
 </section>
 
-<style>
-.works{list-style:none;margin:0;padding:0;counter-reset:w}
-.works li{counter-increment:w;display:grid;grid-template-columns:2.2rem 1fr;gap:10px;padding:14px 0;border-bottom:1px dotted var(--gold-soft)}
-.works li::before{content:counter(w);font-family:var(--display);color:var(--gold);font-size:1.3rem}
-.works b{font-size:1.12rem} .works span{display:block;color:var(--muted);font-size:.95rem}
-.note{background:var(--card);border-inline-start:3px solid var(--gold);padding:10px 16px;margin:20px 0 0;font-size:.98rem}
-.ask{margin-top:8px;font:inherit;font-family:var(--display);font-size:1rem;background:none;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:3px 14px;cursor:pointer}
-.ask:hover{background:var(--red);color:var(--paper)}
-dialog{width:min(92vw,460px);border:1px solid var(--gold);border-radius:10px;background:var(--card);color:var(--ink);padding:22px;font-family:var(--body);font-size:1.05rem}
-dialog::backdrop{background:rgba(28,39,64,.55)}
-dialog h3{font-size:1.6rem;color:var(--gold)} .req-t{font-weight:700;margin:4px 0 12px}
-dialog label{display:block;margin:0 0 12px;font-size:.98rem}
-dialog input[type=text],dialog input[type=email],dialog textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:1.05rem;color:var(--ink);background:#fff;border:1px solid var(--gold-soft);border-radius:6px;padding:8px 10px}
-.hp{position:absolute;inset-inline-start:-9999px;opacity:0}
-.req-p{color:var(--muted);font-size:.88rem;margin:0 0 12px} .req-e{color:var(--red);margin:0 0 12px}
-.req-b{display:flex;gap:10px;flex-wrap:wrap}
-.req-b button,.dl{font:inherit;font-family:var(--display);font-size:1.1rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:6px;padding:7px 20px;cursor:pointer;text-decoration:none;display:inline-block}
-.req-b button.ghost{background:none;color:var(--ink)} .req-b button[disabled]{opacity:.6;cursor:wait}
-.dl{background:var(--red);border-color:var(--red);margin:0 0 14px}
-[hidden]{display:none!important}
-</style>
 <section id="buhuth">
   <h2>البحوث والمؤلفات</h2>
   <ol class="works">
@@ -162,17 +209,12 @@ dialog input[type=text],dialog input[type=email],dialog textarea{display:block;w
   </dialog>
 </section>
 
-<style>
-.mail{display:inline-block;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;background:var(--card);border:1px solid var(--gold-soft);border-radius:6px;padding:8px 14px;margin-top:6px;user-select:all}
-footer{text-align:center;padding:40px 20px 56px;border-top:1px solid var(--gold-soft)}
-footer .khatm{font-family:var(--display);font-size:1.4rem;color:var(--gold);margin:0 0 8px}
-footer small{color:var(--muted)}
-.sig{display:block;width:150px;max-width:45%;height:auto;margin:6px auto 14px}
-</style>
 <section id="tawasul">
   <h2>التواصل</h2>
-  <p>للمراسلة في شأن التطبيقات والبحوث:</p>
-  <a class="mail" href="mailto:khaledkadoum86@gmail.com">khaledkadoum86@gmail.com</a>
+  <div class="contact frame">
+    <p>للمراسلة في شأن التطبيقات والبحوث:</p>
+    <a class="mail" href="mailto:khaledkadoum86@gmail.com">khaledkadoum86@gmail.com</a>
+  </div>
 </section>
 
 </div>
@@ -219,6 +261,14 @@ footer small{color:var(--muted)}
       f.reset();f.hidden=true;ok.hidden=false;
     }).catch(function(){sb.disabled=false;err('تعذر إرسال الطلب الآن. أعد المحاولة، أو راسل المؤلف على بريده.')});
   });
+})();
+</script>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.bar nav a'));
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(x){io.observe(x)});
 })();
 </script>
 
