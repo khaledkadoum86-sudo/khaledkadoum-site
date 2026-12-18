@@ -114,6 +114,19 @@ h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1.3}
 .works li::before{content:counter(w);font-family:var(--display);color:var(--gold);font-size:1.3rem}
 .works b{font-size:1.12rem} .works span{display:block;color:var(--muted);font-size:.95rem}
 .note{background:var(--card);border-inline-start:3px solid var(--gold);padding:10px 16px;margin:20px 0 0;font-size:.98rem}
+.ask{margin-top:8px;font:inherit;font-family:var(--display);font-size:1rem;background:none;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:3px 14px;cursor:pointer}
+.ask:hover{background:var(--red);color:var(--paper)}
+dialog{width:min(92vw,460px);border:1px solid var(--gold);border-radius:10px;background:var(--card);color:var(--ink);padding:22px;font-family:var(--body);font-size:1.05rem}
+dialog::backdrop{background:rgba(28,39,64,.55)}
+dialog h3{font-size:1.6rem;color:var(--gold)} .req-t{font-weight:700;margin:4px 0 12px}
+dialog label{display:block;margin:0 0 12px;font-size:.98rem}
+dialog input[type=text],dialog input[type=email],dialog textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:1.05rem;color:var(--ink);background:#fff;border:1px solid var(--gold-soft);border-radius:6px;padding:8px 10px}
+.hp{position:absolute;inset-inline-start:-9999px;opacity:0}
+.req-p{color:var(--muted);font-size:.88rem;margin:0 0 12px} .req-e{color:var(--red);margin:0 0 12px}
+.req-b{display:flex;gap:10px;flex-wrap:wrap}
+.req-b button,.dl{font:inherit;font-family:var(--display);font-size:1.1rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:6px;padding:7px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.req-b button.ghost{background:none;color:var(--ink)} .req-b button[disabled]{opacity:.6;cursor:wait}
+.dl{background:var(--red);border-color:var(--red);margin:0 0 14px}
 </style>
 <section id="buhuth">
   <h2>البحوث والمؤلفات</h2>
@@ -125,7 +138,27 @@ h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1.3}
     <li><div><b>الأوجه المتعددة في «الطراز»</b><span>الكلمات والهمزات ذات الأوجه في الضبط عند التنسي، مقارنة بـ«فتح المنان» لابن عاشر.</span></div></li>
     <li><div><b>الطرق العشر النافعية</b><span>كتاب في العشر الصغير.</span></div></li>
   </ol>
-  <p class="note">تُعرض هنا العناوين فقط. من أراد نسخة من بحث فليراسل المؤلف. جميع الحقوق محفوظة للمؤلف.</p>
+  <p class="note">تُعرض هنا العناوين فقط. من أراد نسخة من بحث فليضغط «طلب نسخة» بجانب عنوانه. جميع الحقوق محفوظة للمؤلف.</p>
+
+  <dialog id="req" aria-labelledby="req-h">
+    <form id="req-f" novalidate>
+      <h3 id="req-h">طلب نسخة</h3>
+      <p class="req-t" id="req-t"></p>
+      <label>الاسم الكامل<input name="name" type="text" required autocomplete="name" maxlength="80"></label>
+      <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" dir="ltr" maxlength="120"></label>
+      <label>الصفة أو الغرض من الطلب (اختياري)<textarea name="message" rows="2" maxlength="400"></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="req-p">يصل اسمك وبريدك إلى المؤلف وحده، ليعرف من طلب النسخة.</p>
+      <p class="req-e" id="req-e" role="alert" hidden></p>
+      <div class="req-b"><button type="submit" id="req-s">إرسال الطلب</button><button type="button" class="ghost" data-close>إلغاء</button></div>
+    </form>
+    <div id="req-ok" hidden>
+      <h3>وصل طلبك</h3>
+      <p id="req-m"></p>
+      <a id="req-l" class="dl" hidden rel="noopener">تحميل النسخة</a>
+      <div class="req-b"><button type="button" class="ghost" data-close>إغلاق</button></div>
+    </div>
+  </dialog>
 </section>
 
 <style>
@@ -148,6 +181,45 @@ footer small{color:var(--muted)}
   <img class="sig" src="signature.png" alt="توقيع خالد قدوم" width="477" height="520">
   <small>إعداد: خالد قدوم التيهرتي السنوسي الجزائري · قسنطينة · 2026 · جميع الحقوق محفوظة</small>
 </footer>
+
+<script>
+(function(){
+  var KEY='7e35d2cf-2610-47f6-89ff-e91085ac9e37';
+  /* روابط التحميل: رقم البحث في القائمة ثم رابط ملفه. البحث الذي لا رابط له يصل طلبه إلى المؤلف فيرسل النسخة بنفسه. */
+  var FILES={1:'',2:'',3:'',4:'',5:'',6:''};
+  var d=document.getElementById('req'),f=document.getElementById('req-f'),ok=document.getElementById('req-ok');
+  var e=document.getElementById('req-e'),sb=document.getElementById('req-s'),cur={n:0,t:''};
+  if(!d||!d.showModal)return;
+  document.querySelectorAll('.works li').forEach(function(li,i){
+    var b=document.createElement('button');b.type='button';b.className='ask';b.textContent='طلب نسخة';
+    b.addEventListener('click',function(){
+      cur={n:i+1,t:li.querySelector('b').textContent};
+      document.getElementById('req-t').textContent=cur.t;
+      f.hidden=false;ok.hidden=true;e.hidden=true;sb.disabled=false;d.showModal();
+    });
+    li.querySelector('div').appendChild(b);
+  });
+  d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){d.close()})});
+  function err(m){e.textContent=m;e.hidden=false}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();e.hidden=true;
+    var name=f.name.value.trim(),email=f.email.value.trim();
+    if(!name){err('اكتب اسمك من فضلك.');f.name.focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err('اكتب بريدا إلكترونيا صحيحا.');f.email.focus();return}
+    sb.disabled=true;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:KEY,subject:'طلب نسخة: '+cur.t,from_name:'موقع خالد قدوم',
+        'البحث':cur.t,name:name,email:email,message:f.message.value.trim()||'(بلا ملاحظة)',botcheck:f.botcheck.checked})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.success)throw 0;
+      var u=FILES[cur.n],l=document.getElementById('req-l');
+      document.getElementById('req-m').textContent=u?'شكرا لك. هذا رابط النسخة:':'شكرا لك. بلغ طلبك المؤلف، وسيرسل إليك النسخة على بريدك إن شاء الله.';
+      if(u){l.href=u;l.hidden=false}else{l.hidden=true}
+      f.reset();f.hidden=true;ok.hidden=false;
+    }).catch(function(){sb.disabled=false;err('تعذر إرسال الطلب الآن. أعد المحاولة، أو راسل المؤلف على بريده.')});
+  });
+})();
+</script>
 
 </body>
 </html>
