@@ -154,6 +154,13 @@ dialog input[type=text],dialog input[type=email],dialog textarea{display:block;w
 .works li.nx{border-style:dashed;border-inline-start-style:solid}
 .works .tag{margin-top:auto;font-style:normal;font-family:var(--display);font-size:1rem;color:var(--paper);background:var(--red);padding:2px 16px;border-radius:3px}
 
+.lawha .lw-s{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;font-family:var(--body);font-size:1.15rem;color:#f3e7c4}
+.lawha .lw-s::before,.lawha .lw-s::after{content:"";width:64px;height:1px;background:#d9b65a}
+.lawha .ros{box-shadow:none}
+.lawha .rosw{position:relative;width:64px;height:64px;margin:0 auto 26px}
+.lawha .rosw .ros{margin:0}
+.lawha .rosw::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px dotted #d9b65a;opacity:.75;animation:spin 40s linear infinite reverse}
+
 .contact{text-align:center;padding:28px 20px}
 .contact p{margin:0 0 10px}
 .mail{display:inline-block;direction:ltr;font-family:var(--body);font-size:1.15rem;font-weight:700;letter-spacing:.01em;color:var(--red);padding:4px 6px;user-select:all;overflow-wrap:anywhere}
@@ -283,6 +290,12 @@ footer small{color:var(--muted)}
     </div>
   </dialog>
 </section>
+
+<div class="lawha">
+  <div class="rosw"><i class="ros" aria-hidden="true"></i></div>
+  <p><span>قل بفضل الله وبرحمته<br>فبذلك فليفرحوا</span></p>
+  <div class="lw-s">سورة يونس</div>
+</div>
 
 <section id="tawasul">
   <h2>التواصل</h2>
