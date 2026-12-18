@@ -23,7 +23,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:70px}
+html{overflow-x:hidden;background:var(--paper);scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.9}
 a{color:var(--red)} a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
@@ -44,7 +44,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
 @media (max-width:560px){.brand span{display:none}.bar .wrap{gap:6px;padding:0 10px}.bar nav{margin-inline-start:0;font-size:1.02rem}.bar nav a{padding:6px 9px}}
 
 /* الواجهة الافتتاحية: إطار صفحة المصحف */
-.hero{padding:26px 0 10px}
+.hero{padding:26px 20px 10px}
 .hero .frame{position:relative;text-align:center;padding:46px 22px 44px}
 .hero .frame::before,.hero .frame::after,.hero .k3,.hero .k4{content:"";position:absolute;width:30px;height:30px;background:var(--star) center/contain no-repeat}
 .hero .frame::before{top:-15px;right:-15px} .hero .frame::after{top:-15px;left:-15px}
@@ -112,7 +112,7 @@ dialog input[type=text],dialog input[type=email],dialog textarea{display:block;w
 @keyframes turn{0%,100%{transform:rotate(0)}50%{transform:rotate(45deg)}}
 .shine{background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 38%,#f3dc92 50%,var(--gold) 62%,var(--gold) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sweep 4.5s linear infinite}
 .sealw{position:relative;width:clamp(170px,44vw,230px);margin:6px auto 22px}
-.sealw .seal{position:relative;z-index:1;width:100%;margin:0}
+.sealw .seal{position:relative;z-index:1;width:100%;margin:0;border-radius:50%;background:#fdfaf0}
 .sealw::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dotted var(--gold);opacity:.7;animation:spin 50s linear infinite}
 .sealw::after{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,203,120,.55),rgba(233,203,120,0) 72%);animation:glow 4s ease-in-out infinite}
 .hero .frame::before,.hero .frame::after,.hero .k3,.hero .k4{animation:turn 6s ease-in-out infinite}
@@ -136,6 +136,16 @@ dialog input[type=text],dialog input[type=email],dialog textarea{display:block;w
 .welcome{margin:0 auto 22px;max-width:36ch}
 .welcome b{display:block;font-family:var(--display);font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.5;color:var(--red)}
 .welcome span{display:block;color:var(--muted);font-size:1.05rem;text-wrap:balance}
+
+/* ءايات وأحاديث */
+.nusus{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.nusus li{background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--gold-soft);padding:22px 18px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.nusus q{quotes:none;font-size:1.42rem;font-weight:700;line-height:2;text-wrap:balance}
+.nusus q i{font-style:normal;font-weight:400;color:var(--gold)}
+.nusus cite{font-style:normal;display:block;margin-top:8px;color:var(--muted);font-size:.95rem}
+.nusus cite::before{content:"";display:block;width:16px;height:16px;margin:0 auto 4px;background:var(--star-solid) center/contain no-repeat}
+.lawha p.lw-a{font-family:var(--body);font-weight:400;font-size:clamp(1.15rem,4.6vw,1.55rem);line-height:2.05;color:#f3e7c4;filter:none;max-width:31ch;margin:0 auto 6px;text-wrap:balance}
+.lawha p.lw-a small{display:block;font-size:.8em;color:#d9b65a;margin-bottom:14px}
 
 .contact{text-align:center;padding:28px 20px}
 .contact p{margin:0 0 10px}
@@ -180,6 +190,17 @@ footer small{color:var(--muted)}
 
 <div class="wrap">
 
+<section id="nusus">
+  <h2>من الكتاب والسنة</h2>
+  <ul class="nusus">
+    <li><q><i>﴿</i>إنا نحن نزلنا الذكر وإنا له لحافظون<i>﴾</i></q><cite>سورة الحجر</cite></li>
+    <li><q><i>﴿</i>ن والقلم وما يسطرون<i>﴾</i></q><cite>سورة القلم</cite></li>
+    <li><q><i>﴿</i>ورتل القرءان ترتيلا<i>﴾</i></q><cite>سورة المزمل</cite></li>
+    <li><q><i>«</i>خيركم من تعلم القرءان وعلمه<i>»</i></q><cite>رواه البخاري عن عثمان بن عفان رضي الله عنه</cite></li>
+    <li><q><i>«</i>من صلى عليّ واحدة صلى الله عليه عشرا<i>»</i></q><cite>رواه مسلم عن أبي هريرة رضي الله عنه</cite></li>
+  </ul>
+</section>
+
 <section id="nubdha">
   <h2>نبذة</h2>
   <p>أستاذ التعليم القرءاني بالمدرسة القرءانية النموذجية، مسجد القطب الأمير عبد القادر بقسنطينة، منذ سنة 2023. يشتغل بعلوم القرءان الكريم على طريقة المغاربة: الرسم والضبط، والتجزئة، والطرق العشر النافعية، ويخدمها ببحوث محررة من المتون وشروحها، وبتطبيقات تقرّبها إلى الطلبة.</p>
@@ -192,6 +213,7 @@ footer small{color:var(--muted)}
 
 <div class="lawha">
   <i class="ros" aria-hidden="true"></i>
+  <p class="lw-a">﴿إن الله وملائكته يصلون على النبيء يا أيها الذين ءامنوا صلوا عليه وسلموا تسليما﴾<small>سورة الأحزاب</small></p>
   <p><span>اللهم صل على سيدنا محمد<br>وءاله الأكرمين</span></p>
 </div>
 
