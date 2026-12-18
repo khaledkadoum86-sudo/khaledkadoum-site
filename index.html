@@ -151,6 +151,9 @@ dialog input[type=text],dialog input[type=email],dialog textarea{display:block;w
 .wip h3{font-size:1.6rem;flex:1 1 auto}
 .wip .tag{font-family:var(--display);font-size:1.05rem;color:var(--paper);background:var(--red);padding:2px 16px;border-radius:3px;white-space:nowrap}
 
+.works li.nx{border-style:dashed;border-inline-start-style:solid}
+.works .tag{margin-top:auto;font-style:normal;font-family:var(--display);font-size:1rem;color:var(--paper);background:var(--red);padding:2px 16px;border-radius:3px}
+
 .contact{text-align:center;padding:28px 20px}
 .contact p{margin:0 0 10px}
 .mail{display:inline-block;direction:ltr;font-family:var(--body);font-size:1.15rem;font-weight:700;letter-spacing:.01em;color:var(--red);padding:4px 6px;user-select:all;overflow-wrap:anywhere}
@@ -256,6 +259,8 @@ footer small{color:var(--muted)}
     <li><div><b>مدى موافقة المصاحف الجزائرية لاختيارات المغاربة في ظواهر الرسم والضبط</b><span>دراسة مقارنة.</span></div></li>
     <li><div><b>الأوجه المتعددة في «الطراز»</b><span>الكلمات والهمزات ذات الأوجه في الضبط عند التنسي، مقارنة بـ«فتح المنان» لابن عاشر.</span></div></li>
     <li><div><b>الطرق العشر النافعية</b><span>كتاب في العشر الصغير.</span></div></li>
+    <li class="nx"><div><b>حذف الألف في مورد الظمآن وشروحه</b><span>مذكرة على منوال بحث الهمز.</span><em class="tag">قيد الإنجاز</em></div></li>
+    <li class="nx"><div><b>دليل تصحيح الألواح</b><span>الأنصاص القرآنية ومسائل الرسم والضبط والمتشابه والغريب، ربعًا ربعًا.</span><em class="tag">قيد الإنجاز</em></div></li>
   </ol>
   <p class="note">تُعرض هنا العناوين فقط. من أراد نسخة من بحث فليضغط «طلب نسخة» بجانب عنوانه. جميع الحقوق محفوظة للمؤلف.</p>
 
@@ -305,6 +310,7 @@ footer small{color:var(--muted)}
   var e=document.getElementById('req-e'),sb=document.getElementById('req-s'),cur={n:0,t:''};
   if(!d||!d.showModal)return;
   document.querySelectorAll('.works li').forEach(function(li,i){
+    if(li.classList.contains('nx'))return;
     var b=document.createElement('button');b.type='button';b.className='ask';b.textContent='طلب نسخة';
     b.addEventListener('click',function(){
       cur={n:i+1,t:li.querySelector('b').textContent};
