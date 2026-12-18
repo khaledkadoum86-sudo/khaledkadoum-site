@@ -19,7 +19,7 @@
   /* صفحة مصحف مغربي: ورق عاجي، حبر كحلي، ذهب الإطار، أحمر الغلاف. النجمة الثمانية علامة الأرباع، وهي الزخرفة الوحيدة. */
   --paper:#f6f0e1; --card:#fbf7ec; --ink:#1c2740; --muted:#5d6272; --gold:#a8812f; --gold-soft:#d9c591; --red:#8e1f24;
   --display:'Aref Ruqaa','Amiri','Traditional Arabic',serif; --body:'Amiri','Traditional Arabic','Times New Roman',serif;
-  --star:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20.0,3.0 25.0,8.0 32.0,8.0 32.0,15.0 37.0,20.0 32.0,25.0 32.0,32.0 25.0,32.0 20.0,37.0 15.0,32.0 8.0,32.0 8.0,25.0 3.0,20.0 8.0,15.0 8.0,8.0 15.0,8.0' fill='%23fbf7ec' stroke='%23a8812f' stroke-width='1.3' stroke-linejoin='round'/></svg>"); --star-solid:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20.0,3.0 25.0,8.0 32.0,8.0 32.0,15.0 37.0,20.0 32.0,25.0 32.0,32.0 25.0,32.0 20.0,37.0 15.0,32.0 8.0,32.0 8.0,25.0 3.0,20.0 8.0,15.0 8.0,8.0 15.0,8.0' fill='%23a8812f' stroke='%23a8812f' stroke-width='0' stroke-linejoin='round'/></svg>");
+  --star:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20.0,3.0 25.0,8.0 32.0,8.0 32.0,15.0 37.0,20.0 32.0,25.0 32.0,32.0 25.0,32.0 20.0,37.0 15.0,32.0 8.0,32.0 8.0,25.0 3.0,20.0 8.0,15.0 8.0,8.0 15.0,8.0' fill='%23fbf7ec' stroke='%23a8812f' stroke-width='1.3' stroke-linejoin='round'/></svg>"); --star-solid:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20.0,3.0 25.0,8.0 32.0,8.0 32.0,15.0 37.0,20.0 32.0,25.0 32.0,32.0 25.0,32.0 20.0,37.0 15.0,32.0 8.0,32.0 8.0,25.0 3.0,20.0 8.0,15.0 8.0,8.0 15.0,8.0' fill='%23a8812f' stroke='%23a8812f' stroke-width='0' stroke-linejoin='round'/></svg>"); --star-light:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20.0,3.0 25.0,8.0 32.0,8.0 32.0,15.0 37.0,20.0 32.0,25.0 32.0,32.0 25.0,32.0 20.0,37.0 15.0,32.0 8.0,32.0 8.0,25.0 3.0,20.0 8.0,15.0 8.0,8.0 15.0,8.0' fill='%23f0d78a' stroke='%23f0d78a' stroke-width='0' stroke-linejoin='round'/></svg>");
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
 .hero .c::before{bottom:-15px;right:-15px} .hero .c::after{bottom:-15px;left:-15px}
 .basmala{font-family:var(--display);font-size:clamp(1.5rem,5vw,2rem);margin:0;line-height:1.6}
 .salat{color:var(--gold);margin:2px 0 24px;font-size:1.15rem}
-.seal{width:clamp(170px,44vw,230px);height:auto;display:block;margin:0 auto 18px}
+.seal{height:auto;display:block}
 h1{font-size:clamp(3rem,12vw,4.8rem);line-height:1.25}
 .nasab{color:var(--muted);margin:2px 0 10px;font-size:1.1rem}
 .role{font-size:1.2rem;margin:0 auto;max-width:34ch;text-wrap:balance}
@@ -104,6 +104,25 @@ dialog input[type=text],dialog input[type=email],dialog textarea{display:block;w
 .req-b button.ghost{background:none;color:var(--ink)} .req-b button[disabled]{opacity:.6;cursor:wait}
 .dl{background:var(--red);border-color:var(--red);margin:0 0 14px}
 
+/* الحركة: لمعان الذهب وتلألؤ النجوم، كلها حول الصلاة على النبي وءاله */
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}
+@keyframes turn{0%,100%{transform:rotate(0)}50%{transform:rotate(45deg)}}
+.shine{background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 38%,#f3dc92 50%,var(--gold) 62%,var(--gold) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sweep 4.5s linear infinite}
+.sealw{position:relative;width:clamp(170px,44vw,230px);margin:6px auto 22px}
+.sealw .seal{position:relative;z-index:1;width:100%;margin:0}
+.sealw::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dotted var(--gold);opacity:.7;animation:spin 50s linear infinite}
+.sealw::after{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,203,120,.55),rgba(233,203,120,0) 72%);animation:glow 4s ease-in-out infinite}
+.hero .frame::before,.hero .frame::after,.hero .c::before,.hero .c::after{animation:turn 6s ease-in-out infinite}
+.rule i,h2::before{animation:turn 7s ease-in-out infinite}
+.lawha{position:relative;overflow:hidden;margin:46px 0 0;padding:54px 20px 50px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#2b3b60 0%,#1c2740 55%,#131b2e 100%);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px #1c2740,inset 0 0 0 6px var(--gold)}
+.lawha .ros{position:relative;display:block;width:64px;height:64px;margin:0 auto 14px;background:var(--star-light) center/contain no-repeat;animation:spin 24s linear infinite;filter:drop-shadow(0 0 10px rgba(240,215,138,.7))}
+.lawha p{position:relative;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(2rem,8.4vw,3.7rem);line-height:1.75;filter:drop-shadow(0 0 14px rgba(240,215,138,.35))}
+.lawha p span{background:linear-gradient(100deg,#d9b65a 0%,#d9b65a 36%,#fff6d0 50%,#d9b65a 64%,#d9b65a 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sweep 3.6s linear infinite}
+.tw{position:absolute;background:var(--star-light) center/contain no-repeat;opacity:.15;animation:twinkle 3s ease-in-out infinite;pointer-events:none}
+
 .contact{text-align:center;padding:28px 20px}
 .contact p{margin:0 0 10px}
 .mail{display:inline-block;direction:ltr;font-family:var(--body);font-size:1.15rem;font-weight:700;letter-spacing:.01em;color:var(--red);padding:4px 6px;user-select:all;overflow-wrap:anywhere}
@@ -128,8 +147,8 @@ footer small{color:var(--muted)}
 <header class="hero wrap" id="top">
   <div class="frame"><div class="c">
     <p class="basmala">بسم الله الرحمن الرحيم</p>
-    <p class="salat">اللهم صل على سيدنا محمد وءاله الأكرمين</p>
-    <img class="seal" src="logo.png" alt="شعار: اللهم صل على سيدنا محمد وءاله الأكرمين" width="400" height="400">
+    <p class="salat"><span class="shine">اللهم صل على سيدنا محمد وءاله الأكرمين</span></p>
+    <div class="sealw"><img class="seal" src="logo.png" alt="شعار: اللهم صل على سيدنا محمد وءاله الأكرمين" width="400" height="400"></div>
     <h1>خالد قدوم</h1>
     <p class="nasab">التيهرتي السنوسي الجزائري</p>
     <div class="rule" aria-hidden="true"><i></i></div>
@@ -153,6 +172,11 @@ footer small{color:var(--muted)}
     <li><b>العدّ المعتمد</b>العدّ المدني الأخير</li>
   </ul>
 </section>
+
+<div class="lawha">
+  <i class="ros" aria-hidden="true"></i>
+  <p><span>اللهم صل على سيدنا محمد<br>وءاله الأكرمين</span></p>
+</div>
 
 <section id="tatbiqat">
   <h2>التطبيقات</h2>
@@ -220,7 +244,7 @@ footer small{color:var(--muted)}
 </div>
 
 <footer>
-  <p class="khatm">وصلى الله على سيدنا محمد وءاله الأكرمين</p>
+  <p class="khatm"><span class="shine">وصلى الله على سيدنا محمد وءاله الأكرمين</span></p>
   <img class="sig" src="signature.png" alt="توقيع خالد قدوم" width="477" height="520">
   <small>إعداد: خالد قدوم التيهرتي السنوسي الجزائري · قسنطينة · 2026 · جميع الحقوق محفوظة</small>
 </footer>
@@ -269,6 +293,19 @@ footer small{color:var(--muted)}
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('section[id]').forEach(function(x){io.observe(x)});
+})();
+</script>
+
+<script>
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.querySelectorAll('.lawha').forEach(function(l){
+    for(var i=0;i<26;i++){
+      var t=document.createElement('span'),z=6+Math.random()*13;t.className='tw';t.setAttribute('aria-hidden','true');
+      t.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(3+Math.random()*94)+'%;top:'+(4+Math.random()*90)+'%;animation-duration:'+(2+Math.random()*3.5)+'s;animation-delay:-'+(Math.random()*5)+'s';
+      l.insertBefore(t,l.firstChild);
+    }
+  });
 })();
 </script>
 
